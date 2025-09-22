@@ -4,7 +4,7 @@
 npm i vue-cloud-upload
 ```
 
-## 全局注册(main.js)
+## 全局注册（main.js）
 
 ```javascript
 import Vue from "vue";
@@ -16,7 +16,7 @@ Vue.use(ElementUI);
 Vue.use(CloudUpload); // 或 Vue.component(CloudUpload.name, CloudUpload);
 ```
 
-## 按需引入（建议）
+## 按需引入（推荐）
 
 ```vue
 <template>
