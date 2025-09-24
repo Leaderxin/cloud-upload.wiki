@@ -4,7 +4,7 @@
 npm i vue-cloud-upload
 ```
 
-## 全局注册（main.js）
+## 全局注册
 
 ```javascript
 import Vue from "vue";
@@ -83,3 +83,17 @@ export default {
 };
 </script>
 ```
+## 安装云平台SDK
+
+根据您使用的对象存储平台，选择安装对应的SDK依赖：
+
+### 腾讯云 COS
+```bash
+npm install cos-js-sdk-v5
+```
+
+### 华为云 OBS
+```bash
+npm install esdk-obs-browserjs
+```
+安装相应的SDK后，您可以在组件配置中使用对应平台的参数进行文件上传。
