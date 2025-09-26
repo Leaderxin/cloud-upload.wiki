@@ -164,3 +164,16 @@ export default {
 1. 登录 [对象存储控制台](https://console.cloud.tencent.com/cos5) ，[创建存储桶](https://cloud.tencent.com/document/product/436/13309)。获取存储桶名称和 [地域名称](https://cloud.tencent.com/document/product/436/6224)。
 2. 配置 CORS 规则，AllowHeader 需配成*，ExposeHeaders 需要 ETag、Content-Length 以及其他 js 需要读取的 header 字段，如下图所示。操作详情请参见 [设置跨域访问](https://cloud.tencent.com/document/product/436/13318) 文档。 
 <img width="1837" height="586" alt="桶跨域配置" src="https://github.com/user-attachments/assets/f8f2f330-1fb6-495b-a959-f6cb5d162adf" />
+3. 建议将存储桶权限设置为公有读私有写
+<img width="1543" height="687" alt="桶权限管理" src="https://github.com/user-attachments/assets/b7245bb9-70c7-4b64-8ea1-b0e88e07c966" />
+* 后端接口生成临时密钥时需要授予哪些权限？
+        'name/cos:PutObject',
+        'name/cos:PostObject',
+        'name/cos:InitiateMultipartUpload',
+        'name/cos:ListMultipartUploads',
+        'name/cos:ListParts',
+        'name/cos:UploadPart',
+        'name/cos:CompleteMultipartUpload',
+        'name/cos:GetBucketACL',
+        'name/cos:GetObject'
+
