@@ -55,7 +55,7 @@ export default {
   data() {
     return {
       fileList:[],//附件列表，上传或者删除后实时同步更新
-      tencentConfig: {
+      cloudConfig: {
         //腾讯云cos桶名
         bucket: "test-tos-125***",
         //腾讯云cos桶所在地域
@@ -102,7 +102,7 @@ export default {
 
 ```javascript
 import Vue from "vue";
-import { ObsClient } from 'esdk-obs-browserjs';
+import ObsClient from 'esdk-obs-browserjs';
 import "vue-cloud-upload/dist/vue-cloud-upload.css";
 import CloudUpload, { setExternalOBS } from 'vue-cloud-upload';
 // 传入华为云OBS对象
@@ -127,7 +127,7 @@ Vue.use(CloudUpload); // 或 Vue.component(CloudUpload.name, CloudUpload);
 </script>
 
 <script>
-import { ObsClient } from 'esdk-obs-browserjs';
+import ObsClient from 'esdk-obs-browserjs';
 import "vue-cloud-upload/dist/vue-cloud-upload.css";
 import CloudUpload, { setExternalOBS } from 'vue-cloud-upload';
 // 传入华为云OBS对象
@@ -137,13 +137,16 @@ export default {
   data() {
     return {
       fileList:[],//附件列表，上传或者删除后实时同步更新
-      tencentConfig: {
+      cloudConfig: {
         //华为云obs桶名
-        bucket: "test-tos-125***",
-        //华为云obs桶所在地域
-        region: "ap-guangzhou",
+        bucket: "cloudupload",
+        //华为云终端节点
+        server: "https://obs.cn-south-1.myhuaweicloud.com",
         //文件上传目录，自定义
         path: "/costest/",
+        //华为云 key secret
+        accessKeyId: "",
+        secretAccessKey: "",
       }
     };
   },
@@ -158,6 +161,7 @@ export default {
 };
 </script>
 ```
+
 ## 常见问题
 ### 腾讯云平台
 * 腾讯云cos桶需要做哪些配置？
